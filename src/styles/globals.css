@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Merriweather:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #071224; /* deep navy */
+  --bg-2: #07182a;
+  --card: rgba(255,255,255,0.04);
+  --muted: rgba(255,255,255,0.72);
+  --accent: #ffb020; /* warm amber */
+  --accent-2: #7c3aed; /* violet */
+  --glass: rgba(255,255,255,0.04);
+}
+
+html, body {
+  height: 100%;
+  background: linear-gradient(180deg, var(--bg) 0%, #081226 100%);
+  color: #e6eef8;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Merriweather', Georgia, serif;
+  color: white;
+  letter-spacing: -0.01em;
+}
+
+.ls-wide { letter-spacing: 0.03em; }
+.card {
+  background-color: var(--card);
+  padding: 1rem;
+  border-radius: 0.85rem;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+}
+
+.btn-gradient {
+  background: linear-gradient(90deg, var(--accent-2) 0%, var(--accent) 100%);
+  color: white;
+  box-shadow: 0 8px 24px rgba(124,58,237,0.12);
+}
+
+/* Small helper to reduce text glare on white-ish elements */
+.muted { color: var(--muted); }
+
+/* Navbar link underline animation */
+.nav-link {
+  color: rgba(255,255,255,0.9);
+  position: relative;
+  padding: 0.35rem 0.5rem;
+  transition: color 160ms ease, transform 160ms ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.35rem;
+  right: 0.35rem;
+  bottom: -0.2rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 180ms cubic-bezier(.2,.9,.2,1);
+  border-radius: 2px;
+}
+.nav-link:hover { color: white; }
+.nav-link:hover::after { transform: scaleX(1); }
+.nav-link.active { color: var(--accent); }
+.nav-link.active::after { transform: scaleX(1); }
+
+/* Logo gradient text */
+.logo-gradient {
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
